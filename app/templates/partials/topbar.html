@@ -1,0 +1,33 @@
+<nav class="topbar">
+    <div class="d-flex justify-content-between align-items-center w-100">
+        <button class="btn btn-link d-lg-none" onclick="toggleSidebar()">
+            <i class="bi bi-list fs-4"></i>
+        </button>
+        
+        <div class="topbar-title">
+            {% block page_title %}Dashboard{% endblock %}
+        </div>
+        
+        <div class="topbar-actions">
+            <!-- Theme Switcher -->
+            <button class="btn btn-link" onclick="toggleTheme()" id="themeToggle">
+                <i class="bi bi-moon-stars" id="themeIcon"></i>
+            </button>
+            
+            <!-- Notifications -->
+            <div class="dropdown">
+                <button class="btn btn-link position-relative" data-bs-toggle="dropdown">
+                    <i class="bi bi-bell"></i>
+                    <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+                        3
+                    </span>
+                </button>
+                <ul class="dropdown-menu dropdown-menu-end">
+                    <li><h6 class="dropdown-header">Thông báo</h6></li>
+                    <li><a class="dropdown-item" href="#">Thông báo 1</a></li>
+                    <li><a class="dropdown-item" href="#">Thông báo 2</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</nav>

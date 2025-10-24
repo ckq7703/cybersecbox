@@ -1,0 +1,270 @@
+/* ==================== SIDEBAR LAYOUT ==================== */
+.sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 260px;
+    background: linear-gradient(180deg, #0d6efd 0%, #0a58ca 100%);
+    color: white;
+    transition: all 0.3s ease;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+}
+
+.sidebar-collapsed .sidebar {
+    width: 70px;
+}
+
+.sidebar-header {
+    padding: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.sidebar-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: white;
+    text-decoration: none;
+    font-size: 1.25rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.sidebar-brand i {
+    font-size: 1.5rem;
+}
+
+.sidebar-collapsed .brand-text {
+    display: none;
+}
+
+.sidebar-toggle {
+    color: white;
+    font-size: 1.5rem;
+    padding: 0;
+}
+
+.sidebar-menu {
+    flex: 1;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 1rem 0;
+}
+
+.sidebar-menu::-webkit-scrollbar {
+    width: 6px;
+}
+
+.sidebar-menu::-webkit-scrollbar-track {
+    background: rgba(255,255,255,0.1);
+}
+
+.sidebar-menu::-webkit-scrollbar-thumb {
+    background: rgba(255,255,255,0.3);
+    border-radius: 3px;
+}
+
+.sidebar-menu .nav-link {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem 1.25rem;
+    color: rgba(255,255,255,0.9);
+    text-decoration: none;
+    transition: all 0.2s;
+    white-space: nowrap;
+    position: relative;
+}
+
+.sidebar-menu .nav-link:hover {
+    background: rgba(255,255,255,0.1);
+    color: white;
+}
+
+.sidebar-menu .nav-link.active {
+    background: rgba(255,255,255,0.2);
+    color: white;
+    font-weight: 500;
+}
+
+.sidebar-menu .nav-link i {
+    font-size: 1.25rem;
+    width: 24px;
+    text-align: center;
+}
+
+.sidebar-collapsed .nav-text {
+    display: none;
+}
+
+.sidebar-collapsed .sidebar-menu .nav-link {
+    justify-content: center;
+    padding: 0.75rem;
+}
+
+.sidebar-collapsed .bi-chevron-down {
+    display: none;
+}
+
+/* Submenu */
+.sidebar-menu .collapse .nav-link {
+    padding-left: 3rem;
+    font-size: 0.9rem;
+}
+
+.sidebar-collapsed .sidebar-menu .collapse {
+    display: none !important;
+}
+
+/* Sidebar Footer */
+.sidebar-footer {
+    padding: 1rem;
+    border-top: 1px solid rgba(255,255,255,0.1);
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.user-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.user-details {
+    flex: 1;
+    min-width: 0;
+}
+
+.user-name {
+    font-weight: 600;
+    font-size: 0.9rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.user-email {
+    font-size: 0.75rem;
+    opacity: 0.8;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.sidebar-collapsed .user-details {
+    display: none;
+}
+
+/* ==================== MAIN CONTENT WITH SIDEBAR ==================== */
+.layout-sidebar .main-content {
+    margin-left: 260px;
+    transition: margin-left 0.3s ease;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar-collapsed.layout-sidebar .main-content {
+    margin-left: 70px;
+}
+
+/* ==================== TOPBAR ==================== */
+.topbar {
+    background: white;
+    border-bottom: 1px solid #dee2e6;
+    padding: 1rem 1.5rem;
+    position: sticky;
+    top: 0;
+    z-index: 999;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.04);
+}
+
+.topbar-title {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: #212529;
+}
+
+.topbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.topbar-actions .btn-link {
+    color: #6c757d;
+    font-size: 1.25rem;
+    padding: 0.5rem;
+}
+
+.topbar-actions .btn-link:hover {
+    color: #0d6efd;
+}
+
+/* ==================== LAYOUT SWITCHER BUTTON ==================== */
+.layout-switcher {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    z-index: 1050;
+}
+
+.layout-switcher .btn {
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    font-size: 1.25rem;
+}
+
+/* ==================== RESPONSIVE ==================== */
+@media (max-width: 992px) {
+    .sidebar {
+        transform: translateX(-100%);
+    }
+    
+    .sidebar.show {
+        transform: translateX(0);
+    }
+    
+    .layout-sidebar .main-content {
+        margin-left: 0;
+    }
+    
+    .sidebar-collapsed .sidebar {
+        transform: translateX(-100%);
+    }
+}
+
+/* ==================== DARK THEME ==================== */
+[data-bs-theme="dark"] .topbar {
+    background: #212529;
+    border-color: #495057;
+}
+
+[data-bs-theme="dark"] .topbar-title {
+    color: #f8f9fa;
+}
+
+[data-bs-theme="dark"] .sidebar {
+    background: linear-gradient(180deg, #1a1d20 0%, #0d0f10 100%);
+}
+
+[data-bs-theme="dark"] .main-content {
+    background: #212529;
+}

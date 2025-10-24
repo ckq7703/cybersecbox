@@ -1,0 +1,139 @@
+<div class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+        <a href="{{ url_for('index') }}" class="sidebar-brand">
+            <i class="bi bi-layers"></i>
+            <span class="brand-text">Flask Clean</span>
+        </a>
+        <button class="btn btn-link sidebar-toggle" onclick="toggleSidebar()">
+            <i class="bi bi-list"></i>
+        </button>
+    </div>
+
+    <div class="sidebar-menu">
+        <ul class="nav flex-column">
+            <li class="nav-item">
+                <a class="nav-link" href="{{ url_for('index') }}">
+                    <i class="bi bi-house-door"></i>
+                    <span class="nav-text">Trang chủ</span>
+                </a>
+            </li>
+
+            {% if current_user.is_authenticated %}
+            {% if current_user.has_permission('admin.access') %}
+            <li class="nav-item">
+                <a class="nav-link" href="{{ url_for('admin.dashboard') }}">
+                    <i class="bi bi-speedometer2"></i>
+                    <span class="nav-text">Dashboard</span>
+                </a>
+            </li>
+
+            <li class="nav-item">
+                <a class="nav-link collapsed" data-bs-toggle="collapse" href="#adminMenu">
+                    <i class="bi bi-shield-lock"></i>
+                    <span class="nav-text">Tính năng</span>
+                    <i class="bi bi-chevron-down ms-auto"></i>
+                </a>
+                <div class="collapse" id="adminMenu">
+                    <ul class="nav flex-column ms-3">
+                        <li class="nav-item">
+                            <a class="nav-link" href="/scanner">
+                                <i class="bi bi-people"></i> Scan Vulnerability
+                            </a>
+                        </li>
+
+                    </ul>
+                </div>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link collapsed" data-bs-toggle="collapse" href="#adminMenu">
+                    <i class="bi bi-shield-lock"></i>
+                    <span class="nav-text">Quản trị</span>
+                    <i class="bi bi-chevron-down ms-auto"></i>
+                </a>
+                <div class="collapse" id="adminMenu">
+                    <ul class="nav flex-column ms-3">
+                        <li class="nav-item">
+                            <a class="nav-link" href="/scanner">
+                                <i class="bi bi-people"></i> Scan Vulnerability
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="{{ url_for('admin.users') }}">
+                                <i class="bi bi-people"></i> Người dùng
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="{{ url_for('admin.roles') }}">
+                                <i class="bi bi-shield-check"></i> Vai trò
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="{{ url_for('admin.permissions') }}">
+                                <i class="bi bi-key"></i> Quyền
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="{{ url_for('admin.plans') }}">
+                                <i class="bi bi-award"></i> Gói dịch vụ
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="{{ url_for('admin.features') }}">
+                                <i class="bi bi-star"></i> Tính năng
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </li>
+            {% endif %}
+
+            <li class="nav-item">
+                <a class="nav-link" href="{{ url_for('user.profile') }}">
+                    <i class="bi bi-person-circle"></i>
+                    <span class="nav-text">Hồ sơ</span>
+                </a>
+            </li>
+
+            <li class="nav-item">
+                <a class="nav-link" href="{{ url_for('user.layout_settings') }}">
+                    <i class="bi bi-gear"></i>
+                    <span class="nav-text">Cài đặt</span>
+                </a>
+            </li>
+
+            <li class="nav-item mt-auto">
+                <a class="nav-link text-danger" href="{{ url_for('auth.logout') }}">
+                    <i class="bi bi-box-arrow-right"></i>
+                    <span class="nav-text">Đăng xuất</span>
+                </a>
+            </li>
+            {% else %}
+            <li class="nav-item">
+                <a class="nav-link" href="{{ url_for('auth.login') }}">
+                    <i class="bi bi-box-arrow-in-right"></i>
+                    <span class="nav-text">Đăng nhập</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="{{ url_for('auth.register') }}">
+                    <i class="bi bi-person-plus"></i>
+                    <span class="nav-text">Đăng ký</span>
+                </a>
+            </li>
+            {% endif %}
+        </ul>
+    </div>
+
+    <div class="sidebar-footer">
+        <div class="user-info">
+            {% if current_user.is_authenticated %}
+            <img src="{{ current_user.avatar_url or 'https://ui-avatars.com/api/?name=' + current_user.email }}"
+                alt="Avatar" class="user-avatar">
+            <div class="user-details">
+                <div class="user-name">{{ current_user.full_name }}</div>
+                <div class="user-email">{{ current_user.email }}</div>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>

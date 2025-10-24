@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+
+{% block title %}Hồ sơ người dùng{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-8 offset-md-2">
+        <h2 class="mb-4">Hồ sơ người dùng</h2>
+        
+        <div class="card mb-4">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0"><i class="bi bi-person-circle"></i> Thông tin cá nhân</h5>
+            </div>
+            <div class="card-body">
+                <div class="row mb-3">
+                    <div class="col-md-3"><strong>Email:</strong></div>
+                    <div class="col-md-9">{{ user.email }}</div>
+                </div>
+                <div class="row mb-3">
+                    <div class="col-md-3"><strong>Tên đăng nhập:</strong></div>
+                    <div class="col-md-9">{{ user.username or 'N/A' }}</div>
+                </div>
+                <div class="row mb-3">
+                    <div class="col-md-3"><strong>Họ tên:</strong></div>
+                    <div class="col-md-9">{{ user.full_name }}</div>
+                </div>
+                <div class="row mb-3">
+                    <div class="col-md-3"><strong>Phương thức đăng nhập:</strong></div>
+                    <div class="col-md-9">
+                        {% if user.auth_provider == 'google' %}
+                            <span class="badge bg-danger">Google OAuth</span>
+                        {% else %}
+                            <span class="badge bg-primary">Local</span>
+                        {% endif %}
+                    </div>
+                </div>
+                <div class="row mb-3">
+                    <div class="col-md-3"><strong>Ngày tạo:</strong></div>
+                    <div class="col-md-9">{{ user.created_at.strftime('%d/%m/%Y %H:%M') }}</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card mb-4">
+            <div class="card-header bg-success text-white">
+                <h5 class="mb-0"><i class="bi bi-shield-check"></i> Vai trò & Quyền</h5>
+            </div>
+            <div class="card-body">
+                <div class="row mb-3">
+                    <div class="col-md-3"><strong>Vai trò:</strong></div>
+                    <div class="col-md-9">
+                        {% for role in user.roles %}
+                            <span class="badge bg-info me-1">{{ role.display_name or role.name }}</span>
+                        {% else %}
+                            <span class="text-muted">Chưa có vai trò</span>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card">
+            <div class="card-header bg-warning text-dark">
+                <h5 class="mb-0"><i class="bi bi-award"></i> Gói dịch vụ</h5>
+            </div>
+            <div class="card-body">
+                {% if active_plan %}
+                    <div class="row mb-3">
+                        <div class="col-md-3"><strong>Gói hiện tại:</strong></div>
+                        <div class="col-md-9">
+                            <h4><span class="badge bg-success">{{ active_plan.display_name or active_plan.name }}</span></h4>
+                        </div>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col-md-3"><strong>Mô tả:</strong></div>
+                        <div class="col-md-9">{{ active_plan.description }}</div>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col-md-3"><strong>Giá:</strong></div>
+                        <div class="col-md-9">
+                            {% if active_plan.price > 0 %}
+                                ${{ active_plan.price }} / {{ active_plan.duration_days }} ngày
+                            {% else %}
+                                <span class="badge bg-success">Miễn phí</span>
+                            {% endif %}
+                        </div>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col-md-3"><strong>Tính năng:</strong></div>
+                        <div class="col-md-9">
+                            {% for feature in active_plan.features %}
+                                <span class="badge bg-primary me-1 mb-1">{{ feature.name }}</span>
+                            {% else %}
+                                <span class="text-muted">Không có tính năng</span>
+                            {% endfor %}
+                        </div>
+                    </div>
+                {% else %}
+                    <p class="text-muted">Bạn chưa có gói dịch vụ nào.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

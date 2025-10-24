@@ -1,0 +1,289 @@
+{% extends "base.html" %}
+
+{% block title %}Cài đặt giao diện{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-8 offset-md-2">
+        <h2 class="mb-4">
+            <i class="bi bi-palette"></i> Cài đặt giao diện
+        </h2>
+        
+        <div class="card shadow">
+            <div class="card-body">
+                <form method="POST" action="{{ url_for('user.layout_settings') }}">
+                    {{ csrf_token() }}
+                    
+                    <!-- Layout Type -->
+                    <div class="mb-4">
+                        <label class="form-label fw-bold">Kiểu giao diện</label>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <div class="card layout-option {% if current_user.layout_preference == 'navbar' %}border-primary{% endif %}">
+                                    <div class="card-body text-center">
+                                        <input type="radio" name="layout_type" value="navbar" 
+                                               id="layoutNavbar" class="form-check-input"
+                                               {% if current_user.layout_preference == 'navbar' %}checked{% endif %}>
+                                        <label for="layoutNavbar" class="d-block mt-2 cursor-pointer">
+                                            <i class="bi bi-menu-button-wide display-4 text-primary"></i>
+                                            <h5 class="mt-2">Navbar (Ngang)</h5>
+                                            <p class="text-muted small mb-0">Menu nằm ngang phía trên</p>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <div class="card layout-option {% if current_user.layout_preference == 'sidebar' %}border-primary{% endif %}">
+                                    <div class="card-body text-center">
+                                        <input type="radio" name="layout_type" value="sidebar" 
+                                               id="layoutSidebar" class="form-check-input"
+                                               {% if current_user.layout_preference == 'sidebar' %}checked{% endif %}>
+                                        <label for="layoutSidebar" class="d-block mt-2 cursor-pointer">
+                                            <i class="bi bi-layout-sidebar display-4 text-primary"></i>
+                                            <h5 class="mt-2">Sidebar (Dọc)</h5>
+                                            <p class="text-muted small mb-0">Menu dọc bên trái</p>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Sidebar Options -->
+                    <div class="mb-4" id="sidebarOptions" {% if current_user.layout_preference != 'sidebar' %}style="display:none;"{% endif %}>
+                        <label class="form-label fw-bold">Tùy chọn Sidebar</label>
+                        <div class="card">
+                            <div class="card-body">
+                                <div class="form-check form-switch">
+                                    <input class="form-check-input" type="checkbox" name="sidebar_collapsed" 
+                                           id="sidebarCollapsed" value="on"
+                                           {% if current_user.sidebar_collapsed %}checked{% endif %}>
+                                    <label class="form-check-label" for="sidebarCollapsed">
+                                        <i class="bi bi-arrows-collapse"></i> Thu gọn sidebar mặc định
+                                    </label>
+                                    <small class="form-text text-muted d-block">
+                                        Sidebar sẽ hiển thị dạng thu gọn khi bạn đăng nhập
+                                    </small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Theme -->
+                    <div class="mb-4">
+                        <label class="form-label fw-bold">Chủ đề màu sắc</label>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <div class="card theme-option {% if current_user.theme_preference == 'light' %}border-primary{% endif %}">
+                                    <div class="card-body text-center">
+                                        <input type="radio" name="theme_preference" value="light" 
+                                               id="themeLight" class="form-check-input"
+                                               {% if current_user.theme_preference == 'light' or not current_user.theme_preference %}checked{% endif %}>
+                                        <label for="themeLight" class="d-block mt-2 cursor-pointer">
+                                            <i class="bi bi-sun display-4 text-warning"></i>
+                                            <h5 class="mt-2">Sáng</h5>
+                                            <p class="text-muted small mb-0">Giao diện sáng truyền thống</p>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <div class="card theme-option {% if current_user.theme_preference == 'dark' %}border-primary{% endif %}">
+                                    <div class="card-body text-center">
+                                        <input type="radio" name="theme_preference" value="dark" 
+                                               id="themeDark" class="form-check-input"
+                                               {% if current_user.theme_preference == 'dark' %}checked{% endif %}>
+                                        <label for="themeDark" class="d-block mt-2 cursor-pointer">
+                                            <i class="bi bi-moon-stars display-4 text-primary"></i>
+                                            <h5 class="mt-2">Tối</h5>
+                                            <p class="text-muted small mb-0">Giao diện tối bảo vệ mắt</p>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Action Buttons -->
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-primary btn-lg">
+                            <i class="bi bi-check-circle"></i> Lưu cài đặt
+                        </button>
+                        <a href="{{ url_for('user.profile') }}" class="btn btn-outline-secondary">
+                            <i class="bi bi-arrow-left"></i> Quay lại hồ sơ
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+        
+        <!-- Preview Section -->
+        <div class="card mt-4 shadow">
+            <div class="card-header bg-light">
+                <h5 class="mb-0"><i class="bi bi-eye"></i> Xem trước</h5>
+            </div>
+            <div class="card-body">
+                <p class="text-muted">Các thay đổi sẽ được áp dụng ngay sau khi lưu và tải lại trang.</p>
+                <div class="alert alert-info mb-0">
+                    <i class="bi bi-info-circle"></i>
+                    <strong>Mẹo:</strong> Bạn có thể chuyển đổi nhanh bằng nút 
+                    <span class="badge bg-primary"><i class="bi bi-layout-sidebar"></i></span> 
+                    ở góc dưới bên phải màn hình.
+                </div>
+            </div>
+        </div>
+
+        <!-- Current Settings Display -->
+        <div class="card mt-4 shadow">
+            <div class="card-header bg-light">
+                <h5 class="mb-0"><i class="bi bi-gear"></i> Cài đặt hiện tại</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-4">
+                        <div class="text-center p-3 bg-light rounded">
+                            <i class="bi {% if current_user.layout_preference == 'sidebar' %}bi-layout-sidebar{% else %}bi-menu-button-wide{% endif %} display-4 text-primary"></i>
+                            <p class="mb-0 mt-2 fw-bold">
+                                {{ 'Sidebar' if current_user.layout_preference == 'sidebar' else 'Navbar' }}
+                            </p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="text-center p-3 bg-light rounded">
+                            <i class="bi {% if current_user.sidebar_collapsed %}bi-arrows-collapse{% else %}bi-arrows-expand{% endif %} display-4 text-success"></i>
+                            <p class="mb-0 mt-2 fw-bold">
+                                {{ 'Thu gọn' if current_user.sidebar_collapsed else 'Mở rộng' }}
+                            </p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="text-center p-3 bg-light rounded">
+                            <i class="bi {% if current_user.theme_preference == 'dark' %}bi-moon-stars{% else %}bi-sun{% endif %} display-4 text-warning"></i>
+                            <p class="mb-0 mt-2 fw-bold">
+                                {{ 'Tối' if current_user.theme_preference == 'dark' else 'Sáng' }}
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+    .layout-option,
+    .theme-option {
+        transition: all 0.3s ease;
+        cursor: pointer;
+    }
+    
+    .layout-option:hover,
+    .theme-option:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 0.5rem 1rem rgba(0,0,0,0.15) !important;
+    }
+    
+    .layout-option.border-primary,
+    .theme-option.border-primary {
+        border-width: 3px !important;
+        box-shadow: 0 0 0 0.2rem rgba(13,110,253,.25);
+    }
+    
+    .cursor-pointer {
+        cursor: pointer;
+    }
+    
+    .form-check-input {
+        cursor: pointer;
+    }
+    
+    .card {
+        transition: all 0.2s ease;
+    }
+    
+    .shadow {
+        box-shadow: 0 0.125rem 0.25rem rgba(0,0,0,0.075) !important;
+    }
+</style>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+(function() {
+    'use strict';
+    
+    // Show/hide sidebar options based on layout selection
+    const layoutRadios = document.querySelectorAll('input[name="layout_type"]');
+    const sidebarOptions = document.getElementById('sidebarOptions');
+    
+    if (layoutRadios && sidebarOptions) {
+        layoutRadios.forEach(function(radio) {
+            radio.addEventListener('change', function() {
+                if (this.value === 'sidebar') {
+                    sidebarOptions.style.display = 'block';
+                } else {
+                    sidebarOptions.style.display = 'none';
+                }
+            });
+        });
+    }
+    
+    // Highlight selected card when radio is clicked
+    const allLayoutOptions = document.querySelectorAll('.layout-option');
+    const layoutInputs = document.querySelectorAll('input[name="layout_type"]');
+    
+    layoutInputs.forEach(function(input) {
+        input.addEventListener('change', function() {
+            allLayoutOptions.forEach(function(card) {
+                card.classList.remove('border-primary');
+            });
+            this.closest('.card').classList.add('border-primary');
+        });
+    });
+    
+    // Highlight selected theme card
+    const allThemeOptions = document.querySelectorAll('.theme-option');
+    const themeInputs = document.querySelectorAll('input[name="theme_preference"]');
+    
+    themeInputs.forEach(function(input) {
+        input.addEventListener('change', function() {
+            allThemeOptions.forEach(function(card) {
+                card.classList.remove('border-primary');
+            });
+            this.closest('.card').classList.add('border-primary');
+        });
+    });
+    
+    // Make entire card clickable
+    document.querySelectorAll('.layout-option, .theme-option').forEach(function(card) {
+        card.addEventListener('click', function(e) {
+            // Don't trigger if clicking on the input itself
+            if (e.target.tagName !== 'INPUT') {
+                const radio = this.querySelector('input[type="radio"]');
+                if (radio) {
+                    radio.checked = true;
+                    radio.dispatchEvent(new Event('change'));
+                }
+            }
+        });
+    });
+    
+    // Form validation
+    const form = document.querySelector('form');
+    if (form) {
+        form.addEventListener('submit', function(e) {
+            const layoutSelected = document.querySelector('input[name="layout_type"]:checked');
+            const themeSelected = document.querySelector('input[name="theme_preference"]:checked');
+            
+            if (!layoutSelected || !themeSelected) {
+                e.preventDefault();
+                alert('Vui lòng chọn đầy đủ các tùy chọn!');
+                return false;
+            }
+        });
+    }
+})();
+</script>
+{% endblock %}

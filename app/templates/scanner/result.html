@@ -1,0 +1,124 @@
+{% extends "base.html" %}
+
+{% block title %}Kết quả quét - {{ scan_id }}{% endblock %}
+
+{% block content %}
+<div class="container-fluid mt-4">
+
+    <!-- Breadcrumb -->
+    <nav aria-label="breadcrumb" class="mb-3">
+        <ol class="breadcrumb bg-light p-2 rounded">
+            <li class="breadcrumb-item"><a href="{{ url_for('index') }}">Trang chủ</a></li>
+            <li class="breadcrumb-item"><a href="{{ url_for('scanner.index') }}">Scanner</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Kết quả</li>
+        </ol>
+    </nav>
+
+    <div class="card shadow-sm">
+        <div class="card-header d-flex justify-content-between align-items-center bg-dark text-white">
+            <h5 class="mb-0 fw-bold">Kết Quả Quét</h5>
+            <a href="{{ url_for('scanner.index') }}" class="btn btn-primary btn-sm">
+                🔄 Quét mới
+            </a>
+        </div>
+
+        <div class="card-body">
+            <p class="text-muted small mb-3">
+                Scan ID:
+                <span class="fw-bold font-monospace bg-light px-2 py-1 rounded d-inline-block">{{ scan_id }}</span>
+            </p>
+
+            <div id="scanStatus">
+                <div class="alert alert-info text-center">Đang tải dữ liệu quét...</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    const scanId = '{{ scan_id }}';
+
+    async function loadStatus() {
+        try {
+            const response = await fetch(`/scanner/api/scans/${scanId}/status`);
+            const data = await response.json();
+
+            const statusDiv = document.getElementById('scanStatus');
+
+            let statusBadge = `<span class="badge bg-secondary">Đang cập nhật...</span>`;
+            let progressColor = 'bg-secondary';
+
+            switch (data.status) {
+                case 'completed':
+                    statusBadge = `<span class="badge bg-success">✅ Hoàn thành</span>`;
+                    progressColor = 'bg-success';
+                    break;
+                case 'running':
+                case 'processing':
+                    statusBadge = `<span class="badge bg-primary">🔄 Đang xử lý</span>`;
+                    progressColor = 'bg-primary';
+                    break;
+                case 'scheduled':
+                    statusBadge = `<span class="badge bg-warning text-dark">⏰ Đã lên lịch</span>`;
+                    progressColor = 'bg-warning';
+                    break;
+            }
+
+            const severity = data.severity_counts || { high: 0, medium: 0, low: 0, info: 0 };
+            const progress = data.progress || 0;
+
+            statusDiv.innerHTML = `
+                <div class="p-3 border rounded bg-light">
+                    <div class="d-flex justify-content-between mb-2">
+                        <strong>🌐 ${data.target_url}</strong>
+                        ${statusBadge}
+                    </div>
+
+                    <!-- Progress -->
+                    <div class="mb-3">
+                        <div class="d-flex justify-content-between small mb-1">
+                            <span>🔹 Profile: ${data.profile_name || 'Unknown'}</span>
+                            <span class="fw-bold">${progress}%</span>
+                        </div>
+                        <div class="progress" style="height: 10px;">
+                            <div class="progress-bar ${progressColor}" role="progressbar"
+                                style="width: ${progress}%"></div>
+                        </div>
+                    </div>
+
+                    <!-- Stats -->
+                    <div class="row small mb-2">
+                        <div class="col-md-6">📊 Locations: ${data.locations || 0}</div>
+                        <div class="col-md-6">📡 Requests: ${data.request_count || 0}</div>
+                        <div class="col-md-6">⏱ Avg Resp: ${data.avg_response_time || 0}ms</div>
+                        <div class="col-md-6">🎯 Progress: ${progress}%</div>
+                    </div>
+
+                    <!-- Vulns -->
+                    <div class="border-top pt-2 small">
+                        <strong>Vulnerabilities:</strong><br>
+                        <span class="badge bg-danger me-2">High: ${severity.high}</span>
+                        <span class="badge bg-warning text-dark me-2">Medium: ${severity.medium}</span>
+                        <span class="badge bg-info text-dark me-2">Low: ${severity.low}</span>
+                        <span class="badge bg-secondary">Info: ${severity.info}</span>
+                    </div>
+
+                    <!-- Scan ID -->
+                    <small class="text-muted d-block mt-2">Acunetix Scan ID:
+                        <strong class="font-monospace">${data.acunetix_scan_id}</strong>
+                    </small>
+                </div>
+            `;
+        } catch (e) {
+            console.error("Error:", e);
+            document.getElementById('scanStatus').innerHTML = `
+                <div class="alert alert-danger">Lỗi tải dữ liệu: ${e.message}</div>
+            `;
+        }
+    }
+
+    setInterval(loadStatus, 3000);
+    window.onload = loadStatus;
+</script>
+
+{% endblock %}

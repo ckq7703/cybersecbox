@@ -1,0 +1,127 @@
+{% extends "base.html" %}
+
+{% block title %}Vulnerability Scanner{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid mt-4">
+
+    <!-- Breadcrumb -->
+    <nav aria-label="breadcrumb" class="mb-3">
+        <ol class="breadcrumb bg-light p-2 rounded">
+            <li class="breadcrumb-item"><a href="{{ url_for('index') }}">Trang chủ</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Scanner</li>
+        </ol>
+    </nav>
+
+    <!-- Main Scanner Card -->
+    <div class="card shadow-sm">
+        <div class="card-header bg-primary text-white fw-bold">
+            Website Vulnerability Scanner
+        </div>
+
+        <div class="card-body">
+
+            <!-- Input URL -->
+            <div class="mb-3">
+                <label for="targetUrl" class="form-label">URL Website</label>
+                <input type="text" class="form-control" id="targetUrl"
+                    placeholder="Nhập URL website (ví dụ: https://example.com)">
+            </div>
+
+            <!-- Select Profile -->
+            <div class="mb-3">
+                <label for="profileSelect" class="form-label">Chọn Profile Quét</label>
+                <select class="form-select" id="profileSelect">
+                    <option>Đang tải profile...</option>
+                </select>
+            </div>
+
+            <!-- Button -->
+            <button onclick="startScan()" id="scanBtn" 
+                    class="btn btn-success w-100">
+                🚀 Bắt đầu quét
+            </button>
+
+        </div>
+    </div>
+</div>
+
+<!-- JS -->
+<script>
+    async function loadProfiles() {
+        try {
+            const response = await fetch('/scanner/api/profiles');
+            const data = await response.json();
+
+            const select = document.getElementById('profileSelect');
+            select.innerHTML = '';
+
+            if (data.error) {
+                select.innerHTML = `<option>Lỗi: ${data.error}</option>`;
+                return;
+            }
+
+            if (data.profiles && data.profiles.length > 0) {
+                data.profiles.forEach(profile => {
+                    const option = document.createElement('option');
+                    option.value = profile.id;
+                    option.textContent = profile.name;
+                    if (profile.id === '11111111-1111-1111-1111-111111111111') {
+                        option.selected = true;
+                    }
+                    select.appendChild(option);
+                });
+            } else {
+                select.innerHTML = '<option>Không có profile</option>';
+            }
+        } catch (error) {
+            document.getElementById('profileSelect').innerHTML = `<option>Lỗi: ${error.message}</option>`;
+        }
+    }
+
+    async function startScan() {
+        const url = document.getElementById('targetUrl').value.trim();
+        const profileSelect = document.getElementById('profileSelect');
+        const profileId = profileSelect.value;
+        const scanBtn = document.getElementById('scanBtn');
+
+        if (!url) {
+            alert('Vui lòng nhập URL');
+            return;
+        }
+        if (!profileId) {
+            alert('Vui lòng chọn profile quét');
+            return;
+        }
+
+        scanBtn.disabled = true;
+        scanBtn.textContent = '⏳ Đang tạo scan...';
+
+        try {
+            const response = await fetch('/scanner/api/scan', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({url, profile_id: profileId})
+            });
+
+            const data = await response.json();
+
+            if (data.result_url) {
+                window.location.href = data.result_url;
+            } else {
+                alert('Lỗi: ' + (data.error || 'Không xác định'));
+                scanBtn.disabled = false;
+                scanBtn.textContent = '🚀 Bắt đầu quét';
+            }
+        } catch (error) {
+            alert('Lỗi kết nối: ' + error.message);
+            scanBtn.disabled = false;
+            scanBtn.textContent = '🚀 Bắt đầu quét';
+        }
+    }
+
+    window.onload = loadProfiles;
+</script>
+
+{% endblock %}

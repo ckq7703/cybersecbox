@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="vi" data-bs-theme="{{ theme_preference }}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Flask Clean Architecture{% endblock %}</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/custom.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/sidebar.css') }}">
+    
+    {% block extra_css %}{% endblock %}
+</head>
+
+<body class="layout-{{ layout_type }} {% if sidebar_collapsed %}sidebar-collapsed{% endif %}">
+    
+    {% if layout_type == 'sidebar' %}
+        {% include 'partials/sidebar.html' %}
+        <div class="main-content">
+            {% include 'partials/topbar.html' %}
+    {% else %}
+        {% include 'partials/navbar.html' %}
+    {% endif %}
+    
+    <main class="container-fluid p-4">
+        {% include 'partials/flash_messages.html' %}
+        {% block content %}{% endblock %}
+    </main>
+    
+    {% if layout_type == 'sidebar' %}
+        </div>
+    {% endif %}
+    
+    {% include 'partials/footer.html' %}
+    
+    <!-- Layout Switcher Button (Fixed) -->
+    {% if current_user.is_authenticated %}
+    <div class="layout-switcher">
+        <button class="btn btn-primary btn-sm" id="layoutSwitcherBtn" data-bs-toggle="dropdown">
+            <i class="bi bi-layout-sidebar"></i>
+        </button>
+        <ul class="dropdown-menu dropdown-menu-end">
+            <li>
+                <a class="dropdown-item" href="#" onclick="switchLayout('navbar'); return false;">
+                    <i class="bi bi-menu-button-wide"></i> Navbar (Ngang)
+                </a>
+            </li>
+            <li>
+                <a class="dropdown-item" href="#" onclick="switchLayout('sidebar'); return false;">
+                    <i class="bi bi-layout-sidebar"></i> Sidebar (Dọc)
+                </a>
+            </li>
+            <li><hr class="dropdown-divider"></li>
+            <li>
+                <a class="dropdown-item" href="{{ url_for('user.layout_settings') }}">
+                    <i class="bi bi-gear"></i> Cài đặt chi tiết
+                </a>
+            </li>
+        </ul>
+    </div>
+    {% endif %}
+    
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Custom JS -->
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/layout-switcher.js') }}"></script>
+    
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

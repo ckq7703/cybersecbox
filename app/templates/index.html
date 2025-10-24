@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block title %}Chào mừng{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-12 text-center">
+        <h1 class="display-4 mb-4">Chào mừng đến Flask Clean Architecture</h1>
+        <p class="lead">Hệ thống quản lý người dùng, vai trò và gói dịch vụ</p>
+        
+        {% if not current_user.is_authenticated %}
+        <div class="mt-4">
+            <a href="{{ url_for('auth.register') }}" class="btn btn-primary btn-lg me-2">
+                <i class="bi bi-person-plus"></i> Đăng ký
+            </a>
+            <a href="{{ url_for('auth.login') }}" class="btn btn-outline-primary btn-lg">
+                <i class="bi bi-box-arrow-in-right"></i> Đăng nhập
+            </a>
+        </div>
+        {% else %}
+        <div class="mt-4">
+            <a href="{{ url_for('user.profile') }}" class="btn btn-primary btn-lg">
+                <i class="bi bi-person-circle"></i> Xem hồ sơ
+            </a>
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+<div class="row mt-5">
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-body text-center">
+                <i class="bi bi-shield-check display-1 text-primary"></i>
+                <h5 class="card-title mt-3">Bảo mật cao</h5>
+                <p class="card-text">Mật khẩu được hash, hỗ trợ OAuth2 với Google</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-body text-center">
+                <i class="bi bi-people display-1 text-success"></i>
+                <h5 class="card-title mt-3">Quản lý vai trò</h5>
+                <p class="card-text">Hệ thống phân quyền linh hoạt theo vai trò</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-body text-center">
+                <i class="bi bi-award display-1 text-warning"></i>
+                <h5 class="card-title mt-3">Gói dịch vụ</h5>
+                <p class="card-text">Quản lý các gói Free, Pro, Premium</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
